@@ -1,1 +1,3097 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation HTML & CSS Premium - De zero à Professionnel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff6b6b;
+            --dark: #111;
+            --light: #f4f4f4;
+            --gray: #888;
+            --light-gray: #f8f9fa;
+            --white: #fff;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --shadow-hover: 0 15px 30px rgba(0,0,0,0.15);
+            --radius: 10px;
+            --transition: 0.3s ease;
+        }
+        
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            border-left: 5px solid var(--primary);
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-top: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            display: inline-block;
+            position: relative;
+            border: none;
+            padding: 0;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            left: 0;
+            bottom: 0;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 150px 0 100px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease forwards;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+        
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s forwards;
+            opacity: 0;
+        }
+        
+        .badge {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary);
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            animation: fadeInUp 1s ease 0.6s forwards;
+            opacity: 0;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        /* Modules Section */
+        .modules-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .module-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .module-header {
+            padding: 25px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: var(--white);
+            position: relative;
+        }
+        
+        .module-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--white);
+            border: none;
+            padding: 0;
+            margin-top: 0;
+        }
+        
+        .module-number {
+            position: absolute;
+            top: -15px;
+            left: 25px;
+            background: var(--accent);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .module-body {
+            padding: 25px;
+        }
+        
+        .module-body ul {
+            list-style-type: none;
+            margin-bottom: 20px;
+        }
+        
+        .module-body ul li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .module-body ul li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .module-tag {
+            display: inline-block;
+            background: var(--light-gray);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+        
+        /* Module Detail Sections */
+        .module-detail {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .module-detail h2 {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            border: none;
+            padding: 0;
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: var(--light-gray);
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        
+        .back-button:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .objective-box {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .content-box {
+            background: var(--white);
+            border: 1px solid var(--light-gray);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+        }
+        
+        .example-box {
+            background: #f0f8ff;
+            border: 1px solid #d1e7ff;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            font-family: monospace;
+        }
+        
+        .exercise-box {
+            background: #fff8e1;
+            border: 1px solid #ffecb3;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+        }
+        
+        .project-box {
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        /* Retrait des listes dans les sections de détail (par rapport au titre) */
+        .module-detail ul,
+        .module-detail ol,
+        .content-box ul,
+        .content-box ol,
+        .exercise-box ul,
+        .exercise-box ol,
+        .project-box ul,
+        .project-box ol,
+        .objective-box ul,
+        .objective-box ol,
+        .example-box ul,
+        .example-box ol {
+            margin-left: 2rem;
+            padding-left: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .footer-links h4, .footer-contact h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h4::after, .footer-contact h4::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+            left: 0;
+            bottom: 0;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .module-detail {
+                padding: 30px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--dark);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                visibility: hidden;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .modules-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .module-detail {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Formation en ligne <span>HTML/CSS</span></div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#modules">Modules</a></li>
+                    <li><a href="#final-project">Projet final</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="logo">
+            <img src="https://jakobazakasoa.github.io/images/LOGO-IMGAM-3D.PNG" alt="Logo IMGAM" style="width:200px; height:auto;">
+            <div class="logo-text">
+                <h1>Institut des Managements des Arts et Métiers</h1>
+                <p>Malagasy - Mahay - Mahavita (Excellence académique et professionnelle)</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <h1>Deviens Développeur Web HTML & CSS</h1>
+            <p>Formation Premium - De Zéro à Professionnel<br><span style="font-size:0.85em; font-style:italic;">Assuré par Mr. JAKOBA ZAKASOA Harijean</span></p>
+            <div class="hero-badges">
+                <div class="badge">HTML5 Professionnel</div>
+                <div class="badge">CSS Moderne</div>
+                <div class="badge">Responsive Design</div>
+                <div class="badge">Projet Complet</div>
+            </div>
+            <a href="#modules" class="cta-button">Découvrir la formation</a>
+        </div>
+    </section>
+
+    <!-- Modules Section -->
+    <section id="modules">
+        <div class="container">
+            <div class="section-title">
+                <h2>Structure Complète du Cours</h2>
+                <p>6 modules progressifs pour maîtriser le développement web front-end</p>
+            </div>
+            
+            <div class="modules-container">
+                <!-- Module 1 -->
+                <a href="#module1-detail" class="module-card">
+                    <div class="module-header">
+                        <div class="module-number">1</div>
+                        <h3>Fondamentaux du Web</h3>
+                        <p>Comprendre Internet, serveur, navigateur, HTML vs CSS</p>
+                    </div>
+                    <div class="module-body">
+                        <ul>
+                            <li>Comment fonctionne un site web</li>
+                            <li>Serveur & navigateur</li>
+                            <li>Installation VS Code</li>
+                            <li>Structure d'un projet web</li>
+                        </ul>
+                        <div class="module-tag">Exercice : Première page web</div>
+                    </div>
+                </a>
+                
+                <!-- Module 2 -->
+                <a href="#module2-detail" class="module-card">
+                    <div class="module-header">
+                        <div class="module-number">2</div>
+                        <h3>HTML5 Professionnel</h3>
+                        <p>Maîtriser la structure moderne HTML5</p>
+                    </div>
+                    <div class="module-body">
+                        <ul>
+                            <li>Balises sémantiques (header, section, article)</li>
+                            <li>Formulaires professionnels</li>
+                            <li>SEO de base</li>
+                            <li>Bonnes pratiques</li>
+                        </ul>
+                        <div class="module-tag">Mini-projet : Page de présentation</div>
+                    </div>
+                </a>
+                
+                <!-- Module 3 -->
+                <a href="#module3-detail" class="module-card">
+                    <div class="module-header">
+                        <div class="module-number">3</div>
+                        <h3>CSS Fondamentaux</h3>
+                        <p>Comprendre le design web et les bases du CSS</p>
+                    </div>
+                    <div class="module-body">
+                        <ul>
+                            <li>Sélecteurs CSS avancés</li>
+                            <li>Box Model (margin, padding, border)</li>
+                            <li>Polices Google Fonts</li>
+                            <li>Pseudo-classes</li>
+                        </ul>
+                        <div class="module-tag">Projet : Carte produit moderne</div>
+                    </div>
+                </a>
+                
+                <!-- Module 4 -->
+                <a href="#module4-detail" class="module-card">
+                    <div class="module-header">
+                        <div class="module-number">4</div>
+                        <h3>Mise en page moderne</h3>
+                        <p>Flexbox, Grid et Responsive Design</p>
+                    </div>
+                    <div class="module-body">
+                        <ul>
+                            <li>Flexbox avancé</li>
+                            <li>CSS Grid</li>
+                            <li>Responsive design</li>
+                            <li>Media queries</li>
+                        </ul>
+                        <div class="module-tag">Projet : Landing page responsive</div>
+                    </div>
+                </a>
+                
+                <!-- Module 5 -->
+                <a href="#module5-detail" class="module-card">
+                    <div class="module-header">
+                        <div class="module-number">5</div>
+                        <h3>Design Moderne & Effets</h3>
+                        <p>Animations, transitions et UI professionnelle</p>
+                    </div>
+                    <div class="module-body">
+                        <ul>
+                            <li>Variables CSS</li>
+                            <li>Transitions & Animations</li>
+                            <li>Effet glassmorphism</li>
+                            <li>Ombres modernes</li>
+                        </ul>
+                        <div class="module-tag">Interface premium</div>
+                    </div>
+                </a>
+                
+                <!-- Module 6 -->
+                <a href="#module6-detail" class="module-card">
+                    <div class="module-header">
+                        <div class="module-number">6</div>
+                        <h3>Projet Final Professionnel</h3>
+                        <p>Création d'un site web complet responsive</p>
+                    </div>
+                    <div class="module-body">
+                        <ul>
+                            <li>Site complet responsive</li>
+                            <li>Navbar professionnelle</li>
+                            <li>Hero section</li>
+                            <li>Section contact & footer</li>
+                        </ul>
+                        <div class="module-tag">Projet final avec code inclus</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module 1 Detail -->
+    <section id="module1-detail" class="module-detail-section">
+        <div class="container">
+            <a href="#modules" class="back-button"><i class="fas fa-arrow-left"></i> Retour aux modules</a>
+            
+            <div class="module-detail">
+                <h2>MODULE 1 : Fondamentaux du Web</h2>
+                
+                <div class="objective-box">
+                    <h3><i class="fas fa-bullseye"></i> Objectif du module</h3>
+                    <p>À la fin de ce module, vous serez capable de :</p>
+                    <ul>
+                        <li>Comprendre comment fonctionne Internet</li>
+                        <li>Comprendre le rôle d'un navigateur</li>
+                        <li>Comprendre la différence entre HTML et CSS</li>
+                        <li>Créer votre premier fichier HTML</li>
+                        <li>Structurer correctement un projet web</li>
+                    </ul>
+                </div>
+                
+                <h3>📘 Explications détaillées</h3>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-globe"></i> Comment fonctionne Internet ?</h4>
+                    <p>Internet est un <strong>réseau mondial d'ordinateurs connectés entre eux</strong>.</p>
+                    <p>Quand vous visitez un site web :</p>
+                    <ol>
+                        <li>Vous écrivez une adresse (ex : google.com)</li>
+                        <li>Votre navigateur envoie une demande à un serveur</li>
+                        <li>Le serveur renvoie des fichiers HTML, CSS, JS</li>
+                        <li>Le navigateur affiche la page</li>
+                    </ol>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-laptop"></i> Client & Serveur</h4>
+                    <p><strong>Client :</strong> C'est votre appareil (ordinateur, téléphone)</p>
+                    <p><strong>Serveur :</strong> Ordinateur distant qui stocke les sites web</p>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-window-restore"></i> HTML vs CSS</h4>
+                    <p><strong>HTML = Structure</strong> (HyperText Markup Language) : Crée le contenu et structure les éléments</p>
+                    <p><strong>CSS = Design</strong> (Cascading Style Sheets) : Modifie les couleurs, ajoute des styles, crée des mises en page</p>
+                </div>
+                
+                <h3>💻 Exemples pratiques</h3>
+                
+                <div class="example-box">
+                    <h4>Structure HTML5 de base :</h4>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Mon premier site&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Bienvenue sur mon site&lt;/h1&gt;
+    &lt;p&gt;Ceci est ma première page web.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Structure d'un projet web :</h4>
+                    <pre><code>mon-site/
+│
+├── index.html
+├── style.css
+└── images/</code></pre>
+                </div>
+                
+                <h3>🎯 Exercice pratique</h3>
+                
+                <div class="exercise-box">
+                    <h4>Exercice 1 : Créer votre première page web</h4>
+                    <p><strong>Objectif :</strong> Créer une page contenant :</p>
+                    <ul>
+                        <li>Un titre principal (h1)</li>
+                        <li>Un paragraphe (p)</li>
+                        <li>Une liste de 3 éléments (ul/li)</li>
+                        <li>Une image (img)</li>
+                    </ul>
+                    
+                    <p><strong>Instructions :</strong></p>
+                    <ol>
+                        <li>Installez VS Code et l'extension Live Server</li>
+                        <li>Créez un dossier "mon-premier-site"</li>
+                        <li>Créez un fichier index.html avec la structure HTML5</li>
+                        <li>Ajoutez les éléments demandés</li>
+                        <li>Ouvrez avec Live Server pour tester</li>
+                    </ol>
+                    
+                    <button class="btn-primary" onclick="showSolution('solution1')">Voir la solution</button>
+                    
+                    <div id="solution1" style="display:none; margin-top:20px;">
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Mon premier site&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Mon premier site web&lt;/h1&gt;
+    &lt;p&gt;Je suis en train d'apprendre le HTML !&lt;/p&gt;
+    
+    &lt;h2&gt;Mes centres d'intérêt&lt;/h2&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Développement web&lt;/li&gt;
+        &lt;li&gt;Design UI/UX&lt;/li&gt;
+        &lt;li&gt;Technologies modernes&lt;/li&gt;
+    &lt;/ul&gt;
+    
+    &lt;img src="images/web.jpg" alt="Développement web" width="300"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                </div>
+                
+                <div class="exercise-box">
+                    <h4>QCM de fin de module</h4>
+                    <p><strong>1. HTML sert à :</strong></p>
+                    <ul>
+                        <li>a) Styliser</li>
+                        <li><strong>b) Structurer ✓</strong></li>
+                        <li>c) Animer</li>
+                    </ul>
+                    
+                    <p><strong>2. CSS sert à :</strong></p>
+                    <ul>
+                        <li><strong>a) Ajouter du design ✓</strong></li>
+                        <li>b) Créer un serveur</li>
+                        <li>c) Créer une base de données</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Erreurs fréquentes à éviter</h4>
+                    <ul>
+                        <li>Oublier de fermer une balise</li>
+                        <li>Mauvaise indentation du code</li>
+                        <li>Mélanger HTML et CSS dans le même fichier</li>
+                        <li>Mauvais nom de fichier (index.html obligatoire)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module 2 Detail -->
+    <section id="module2-detail" class="module-detail-section">
+        <div class="container">
+            <a href="#modules" class="back-button"><i class="fas fa-arrow-left"></i> Retour aux modules</a>
+            
+            <div class="module-detail">
+                <h2>MODULE 2 : HTML5 Professionnel</h2>
+                
+                <div class="objective-box">
+                    <h3><i class="fas fa-bullseye"></i> Objectif du module</h3>
+                    <p>À la fin de ce module, vous serez capable de :</p>
+                    <ul>
+                        <li>Maîtriser la structure HTML5 moderne</li>
+                        <li>Utiliser les balises sémantiques</li>
+                        <li>Créer des formulaires professionnels</li>
+                        <li>Optimiser une page pour le SEO</li>
+                        <li>Respecter les bonnes pratiques</li>
+                    </ul>
+                </div>
+                
+                <h3>📘 Explications détaillées</h3>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-code"></i> Structure HTML5 moderne</h4>
+                    <p>Une structure HTML5 professionnelle comprend :</p>
+                    <ul>
+                        <li>DOCTYPE html pour indiquer HTML5</li>
+                        <li>Meta charset UTF-8 pour l'encodage</li>
+                        <li>Meta viewport pour le responsive mobile</li>
+                        <li>Meta description pour le SEO</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-tags"></i> Balises sémantiques HTML5</h4>
+                    <p>Les balises sémantiques améliorent le SEO et la structure :</p>
+                    <ul>
+                        <li><code>&lt;header&gt;</code> : En-tête de page ou de section</li>
+                        <li><code>&lt;nav&gt;</code> : Navigation principale</li>
+                        <li><code>&lt;main&gt;</code> : Contenu principal</li>
+                        <li><code>&lt;section&gt;</code> : Section thématique</li>
+                        <li><code>&lt;article&gt;</code> : Contenu indépendant</li>
+                        <li><code>&lt;aside&gt;</code> : Contenu complémentaire</li>
+                        <li><code>&lt;footer&gt;</code> : Pied de page</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-edit"></i> Formulaires professionnels</h4>
+                    <p>Bonnes pratiques pour les formulaires :</p>
+                    <ul>
+                        <li>Toujours utiliser <code>&lt;label&gt;</code> lié à l'input</li>
+                        <li>Utiliser l'attribut <code>required</code> pour les champs obligatoires</li>
+                        <li>Utiliser le bon type d'input (email, password, etc.)</li>
+                        <li>Ajouter des placeholder pour guider l'utilisateur</li>
+                    </ul>
+                </div>
+                
+                <h3>💻 Exemples pratiques</h3>
+                
+                <div class="example-box">
+                    <h4>Structure HTML5 complète :</h4>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="description" content="Présentation professionnelle"&gt;
+    &lt;title&gt;Mon Site Professionnel&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Mon Portfolio&lt;/h1&gt;
+        &lt;nav&gt;...&lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        &lt;section&gt;
+            &lt;h2&gt;À propos&lt;/h2&gt;
+            &lt;article&gt;...&lt;/article&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;© 2024 Mon Portfolio&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Formulaire professionnel :</h4>
+                    <pre><code>&lt;form&gt;
+    &lt;div&gt;
+        &lt;label for="nom"&gt;Nom :&lt;/label&gt;
+        &lt;input type="text" id="nom" placeholder="Votre nom" required&gt;
+    &lt;/div&gt;
+    
+    &lt;div&gt;
+        &lt;label for="email"&gt;Email :&lt;/label&gt;
+        &lt;input type="email" id="email" placeholder="votre@email.com" required&gt;
+    &lt;/div&gt;
+    
+    &lt;div&gt;
+        &lt;label for="message"&gt;Message :&lt;/label&gt;
+        &lt;textarea id="message" rows="5" required&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+    
+    &lt;button type="submit"&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                </div>
+                
+                <h3>🎯 Mini-projet</h3>
+                
+                <div class="project-box">
+                    <h4>Créer une page de présentation personnelle</h4>
+                    
+                    <p><strong>Objectif :</strong> Créer une page web complète présentant votre profil professionnel</p>
+                    
+                    <p><strong>Exigences :</strong></p>
+                    <ul>
+                        <li>Header avec votre nom et un menu de navigation</li>
+                        <li>Section "À propos" avec votre photo et une description</li>
+                        <li>Section "Compétences" avec une liste de vos compétences</li>
+                        <li>Section "Expérience" avec vos expériences professionnelles</li>
+                        <li>Section "Contact" avec un formulaire</li>
+                        <li>Footer avec vos informations de contact</li>
+                        <li>Utilisation des balises sémantiques HTML5</li>
+                    </ul>
+                    
+                    <p><strong>Instructions :</strong></p>
+                    <ol>
+                        <li>Créez la structure HTML5 de base</li>
+                        <li>Ajoutez toutes les sections demandées</li>
+                        <li>Utilisez des balises sémantiques appropriées</li>
+                        <li>Optimisez pour le SEO (meta description, titres hiérarchiques)</li>
+                        <li>Rendez le formulaire accessible (labels, required)</li>
+                    </ol>
+                    
+                    <button class="btn-primary" onclick="showSolution('solution2')">Voir un exemple de structure</button>
+                    
+                    <div id="solution2" style="display:none; margin-top:20px;">
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="description" content="Portfolio de John Doe - Développeur Web"&gt;
+    &lt;title&gt;John Doe - Développeur Web&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;John Doe&lt;/h1&gt;
+        &lt;p&gt;Développeur Web Full Stack&lt;/p&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#about"&gt;À propos&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#skills"&gt;Compétences&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#experience"&gt;Expérience&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        &lt;section id="about"&gt;
+            &lt;h2&gt;À propos de moi&lt;/h2&gt;
+            &lt;img src="photo.jpg" alt="Photo de John Doe"&gt;
+            &lt;p&gt;Développeur passionné avec 5 ans d'expérience...&lt;/p&gt;
+        &lt;/section&gt;
+        
+        &lt;section id="skills"&gt;
+            &lt;h2&gt;Mes compétences&lt;/h2&gt;
+            &lt;ul&gt;
+                &lt;li&gt;HTML5 & CSS3&lt;/li&gt;
+                &lt;li&gt;JavaScript&lt;/li&gt;
+                &lt;li&gt;React&lt;/li&gt;
+                &lt;li&gt;Node.js&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/section&gt;
+        
+        &lt;section id="contact"&gt;
+            &lt;h2&gt;Contactez-moi&lt;/h2&gt;
+            &lt;form&gt;...&lt;/form&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;© 2024 John Doe. Tous droits réservés.&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                </div>
+                
+                <div class="exercise-box">
+                    <h4>QCM de fin de module</h4>
+                    <p><strong>1. Combien de balises &lt;h1&gt; par page ?</strong></p>
+                    <ul>
+                        <li><strong>a) Un seul ✓</strong></li>
+                        <li>b) Autant que nécessaire</li>
+                        <li>c) Maximum 3</li>
+                    </ul>
+                    
+                    <p><strong>2. À quoi sert l'attribut alt des images ?</strong></p>
+                    <ul>
+                        <li>a) Améliorer la qualité de l'image</li>
+                        <li>b) Ralentir le chargement</li>
+                        <li><strong>c) Accessibilité et SEO ✓</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module 3 Detail -->
+    <section id="module3-detail" class="module-detail-section">
+        <div class="container">
+            <a href="#modules" class="back-button"><i class="fas fa-arrow-left"></i> Retour aux modules</a>
+            
+            <div class="module-detail">
+                <h2>MODULE 3 : CSS Fondamentaux</h2>
+                
+                <div class="objective-box">
+                    <h3><i class="fas fa-bullseye"></i> Objectif du module</h3>
+                    <p>À la fin de ce module, vous serez capable de :</p>
+                    <ul>
+                        <li>Comprendre le rôle du CSS</li>
+                        <li>Maîtriser les sélecteurs CSS</li>
+                        <li>Comprendre le Box Model</li>
+                        <li>Styliser un site proprement</li>
+                        <li>Organiser son CSS comme un professionnel</li>
+                    </ul>
+                </div>
+                
+                <h3>📘 Explications détaillées</h3>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-paint-brush"></i> Qu'est-ce que le CSS ?</h4>
+                    <p>CSS signifie <strong>Cascading Style Sheets</strong> (Feuilles de style en cascade).</p>
+                    <p>Il permet de :</p>
+                    <ul>
+                        <li>Modifier les couleurs et les polices</li>
+                        <li>Changer les tailles et les positions</li>
+                        <li>Créer des mises en page complexes</li>
+                        <li>Ajouter des animations et transitions</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-mouse-pointer"></i> Les sélecteurs CSS</h4>
+                    <p>Les sélecteurs permettent de cibler des éléments HTML :</p>
+                    <ul>
+                        <li><strong>Sélecteur par balise :</strong> <code>p { color: blue; }</code></li>
+                        <li><strong>Sélecteur par classe :</strong> <code>.texte { color: red; }</code></li>
+                        <li><strong>Sélecteur par ID :</strong> <code>#titre { color: green; }</code></li>
+                        <li><strong>Sélecteurs avancés :</strong> <code>div p</code>, <code>a:hover</code>, <code>input:focus</code></li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-box"></i> Le Box Model</h4>
+                    <p>Chaque élément HTML est une boîte composée de :</p>
+                    <ul>
+                        <li><strong>Content :</strong> Le contenu (texte, image)</li>
+                        <li><strong>Padding :</strong> Espace interne autour du contenu</li>
+                        <li><strong>Border :</strong> Bordure autour du padding</li>
+                        <li><strong>Margin :</strong> Espace externe entre les éléments</li>
+                    </ul>
+                </div>
+                
+                <h3>💻 Exemples pratiques</h3>
+                
+                <div class="example-box">
+                    <h4>Box-sizing essentiel :</h4>
+                    <pre><code>* {
+    box-sizing: border-box;
+}
+
+div {
+    width: 200px;
+    padding: 20px; /* Le padding est inclus dans les 200px */
+    border: 5px solid black; /* La bordure est incluse */
+    /* Total width = 200px (pas 250px) */
+}</code></pre>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Sélecteurs et propriétés :</h4>
+                    <pre><code>/* Sélecteur par classe */
+.bouton {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Pseudo-classe :hover */
+.bouton:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+/* Sélecteur d'attribut */
+input[type="text"] {
+    border: 2px solid #ccc;
+    padding: 8px;
+}
+
+input[type="text"]:focus {
+    border-color: #007bff;
+    outline: none;
+}</code></pre>
+                </div>
+                
+                <h3>🎯 Projet pratique</h3>
+                
+                <div class="project-box">
+                    <h4>Créer une carte produit moderne</h4>
+                    
+                    <p><strong>Objectif :</strong> Créer une carte produit attractive avec HTML et CSS</p>
+                    
+                    <p><strong>HTML requis :</strong></p>
+                    <pre><code>&lt;div class="card"&gt;
+    &lt;img src="chaussures.jpg" alt="Chaussures Nike"&gt;
+    &lt;h2&gt;Chaussures Nike Air Max&lt;/h2&gt;
+    &lt;p class="description"&gt;Chaussures de sport confortables et stylées.&lt;/p&gt;
+    &lt;p class="price"&gt;120€&lt;/p&gt;
+    &lt;button class="buy-btn"&gt;Ajouter au panier&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                    
+                    <p><strong>Instructions CSS :</strong></p>
+                    <ol>
+                        <li>Créez un fichier style.css</li>
+                        <li>Appliquez un box-sizing: border-box global</li>
+                        <li>Stylez la carte : largeur 300px, padding, border-radius, box-shadow</li>
+                        <li>Stylez l'image : largeur 100%, border-radius</li>
+                        <li>Stylez le bouton : background, couleur, padding, border-radius, transition</li>
+                        <li>Ajoutez un effet hover sur la carte et le bouton</li>
+                    </ol>
+                    
+                    <button class="btn-primary" onclick="showSolution('solution3')">Voir la solution CSS</button>
+                    
+                    <div id="solution3" style="display:none; margin-top:20px;">
+                        <pre><code>/* Solution CSS complète */
+* {
+    box-sizing: border-box;
+}
+
+.card {
+    width: 300px;
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-family: 'Arial', sans-serif;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    margin: 10px 0;
+    color: #333;
+}
+
+.card .description {
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.card .price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #e44d26;
+    margin: 15px 0;
+}
+
+.card .buy-btn {
+    width: 100%;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card .buy-btn:hover {
+    background: linear-gradient(to right, #2575fc, #6a11cb);
+    transform: scale(1.02);
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="exercise-box">
+                    <h4>Exercice : Comprendre le Box Model</h4>
+                    <p><strong>Consigne :</strong> Pour l'élément suivant :</p>
+                    <pre><code>div {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid black;
+    margin: 10px;
+}</code></pre>
+                    
+                    <p><strong>Questions :</strong></p>
+                    <ol>
+                        <li>Quelle est la largeur totale de l'élément AVEC box-sizing: border-box ?</li>
+                        <li>Quelle est la largeur totale SANS box-sizing: border-box ?</li>
+                        <li>Quelle est la largeur du contenu (content) dans chaque cas ?</li>
+                    </ol>
+                    
+                    <button class="btn-primary" onclick="showSolution('solution3-ex')">Voir les réponses</button>
+                    
+                    <div id="solution3-ex" style="display:none; margin-top:20px;">
+                        <p><strong>Réponses :</strong></p>
+                        <ol>
+                            <li>Avec box-sizing: border-box → Largeur totale = 200px</li>
+                            <li>Sans box-sizing: border-box → Largeur totale = 200px + 20px*2 + 5px*2 = 250px</li>
+                            <li>Avec border-box → Content width = 200px - 20px*2 - 5px*2 = 150px</li>
+                            <li>Sans border-box → Content width = 200px</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module 4 Detail -->
+    <section id="module4-detail" class="module-detail-section">
+        <div class="container">
+            <a href="#modules" class="back-button"><i class="fas fa-arrow-left"></i> Retour aux modules</a>
+            
+            <div class="module-detail">
+                <h2>MODULE 4 : Mise en page moderne</h2>
+                
+                <div class="objective-box">
+                    <h3><i class="fas fa-bullseye"></i> Objectif du module</h3>
+                    <p>À la fin de ce module, vous serez capable de :</p>
+                    <ul>
+                        <li>Créer des mises en page professionnelles</li>
+                        <li>Maîtriser Flexbox complètement</li>
+                        <li>Comprendre et utiliser CSS Grid</li>
+                        <li>Rendre un site 100% responsive</li>
+                        <li>Construire des layouts modernes comme un pro</li>
+                    </ul>
+                </div>
+                
+                <h3>📘 Explications détaillées</h3>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-th"></i> Flexbox - Le système de mise en page flexible</h4>
+                    <p>Flexbox est un module CSS conçu pour distribuer l'espace et aligner les éléments de manière efficace.</p>
+                    
+                    <p><strong>Propriétés principales :</strong></p>
+                    <ul>
+                        <li><code>display: flex;</code> - Active Flexbox</li>
+                        <li><code>flex-direction</code> - Définit la direction (row, column)</li>
+                        <li><code>justify-content</code> - Alignement horizontal</li>
+                        <li><code>align-items</code> - Alignement vertical</li>
+                        <li><code>flex-wrap</code> - Permet le retour à la ligne</li>
+                        <li><code>gap</code> - Espacement entre les éléments</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-grid"></i> CSS Grid - Le système de grille</h4>
+                    <p>CSS Grid est un système bidimensionnel pour créer des layouts complexes.</p>
+                    
+                    <p><strong>Propriétés principales :</strong></p>
+                    <ul>
+                        <li><code>display: grid;</code> - Active Grid</li>
+                        <li><code>grid-template-columns</code> - Définit les colonnes</li>
+                        <li><code>grid-template-rows</code> - Définit les lignes</li>
+                        <li><code>grid-template-areas</code> - Définit les zones nommées</li>
+                        <li><code>gap</code> - Espacement entre les cellules</li>
+                        <li><code>grid-column / grid-row</code> - Placement des éléments</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-mobile-alt"></i> Responsive Design</h4>
+                    <p>Techniques pour adapter un site à tous les écrans :</p>
+                    <ul>
+                        <li><strong>Media Queries :</strong> Appliquer des styles selon la taille d'écran</li>
+                        <li><strong>Unités relatives :</strong> %, rem, em, vw, vh au lieu de px</li>
+                        <li><strong>Flexbox & Grid :</strong> Layouts qui s'adaptent automatiquement</li>
+                        <li><strong>Images responsives :</strong> max-width: 100%, picture element</li>
+                    </ul>
+                </div>
+                
+                <h3>💻 Exemples pratiques</h3>
+                
+                <div class="example-box">
+                    <h4>Flexbox - Navigation bar moderne :</h4>
+                    <pre><code>/* Navigation bar avec Flexbox */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: #333;
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #6a11cb;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 20px;
+        text-align: center;
+    }
+}</code></pre>
+                </div>
+                
+                <div class="example-box">
+                    <h4>CSS Grid - Gallery responsive :</h4>
+                    <pre><code>/* Gallery avec CSS Grid */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Adaptation pour différents écrans */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+                </div>
+                
+                <h3>🎯 Projet pratique</h3>
+                
+                <div class="project-box">
+                    <h4>Landing page responsive</h4>
+                    
+                    <p><strong>Objectif :</strong> Créer une page d'accueil responsive pour une entreprise</p>
+                    
+                    <p><strong>Structure requise :</strong></p>
+                    <ul>
+                        <li>Navigation bar responsive (Flexbox)</li>
+                        <li>Hero section avec titre et call-to-action</li>
+                        <li>Section services avec grille de 3 cartes (CSS Grid)</li>
+                        <li>Section témoignages (Flexbox)</li>
+                        <li>Footer avec colonnes (CSS Grid)</li>
+                    </ul>
+                    
+                    <p><strong>Exigences responsive :</strong></p>
+                    <ul>
+                        <li>Desktop : 3 cartes par ligne</li>
+                        <li>Tablette : 2 cartes par ligne</li>
+                        <li>Mobile : 1 carte par ligne</li>
+                        <li>Navigation qui devient un menu hamburger sur mobile</li>
+                    </ul>
+                    
+                    <button class="btn-primary" onclick="showSolution('solution4')">Voir un exemple de code</button>
+                    
+                    <div id="solution4" style="display:none; margin-top:20px;">
+                        <pre><code>&lt;!-- HTML structure --&gt;
+&lt;nav class="navbar"&gt;
+    &lt;div class="logo"&gt;MonEntreprise&lt;/div&gt;
+    &lt;ul class="nav-links"&gt;
+        &lt;li&gt;&lt;a href="#home"&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#about"&gt;À propos&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;section class="hero"&gt;
+    &lt;h1&gt;Bienvenue sur notre site&lt;/h1&gt;
+    &lt;p&gt;Des solutions innovantes pour votre entreprise&lt;/p&gt;
+    &lt;button&gt;Découvrir&lt;/button&gt;
+&lt;/section&gt;
+
+&lt;section class="services"&gt;
+    &lt;h2&gt;Nos services&lt;/h2&gt;
+    &lt;div class="services-grid"&gt;
+        &lt;div class="service-card"&gt;Service 1&lt;/div&gt;
+        &lt;div class="service-card"&gt;Service 2&lt;/div&gt;
+        &lt;div class="service-card"&gt;Service 3&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- CSS key parts --&gt;
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 50px 5%;
+}
+
+@media (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="exercise-box">
+                    <h4>Exercice : Centrer parfaitement un élément</h4>
+                    <p><strong>Consigne :</strong> Centrez un élément div au milieu de la page (horizontalement et verticalement) en utilisant :</p>
+                    <ol>
+                        <li>Flexbox</li>
+                        <li>CSS Grid</li>
+                        <li>Position absolute + transform</li>
+                    </ol>
+                    
+                    <button class="btn-primary" onclick="showSolution('solution4-ex')">Voir les solutions</button>
+                    
+                    <div id="solution4-ex" style="display:none; margin-top:20px;">
+                        <pre><code>/* Solution 1 : Flexbox */
+.container-flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Solution 2 : CSS Grid */
+.container-grid {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+}
+
+/* Solution 3 : Position absolute */
+.container-absolute {
+    position: relative;
+    height: 100vh;
+}
+
+.centered-element {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module 5 Detail -->
+    <section id="module5-detail" class="module-detail-section">
+        <div class="container">
+            <a href="#modules" class="back-button"><i class="fas fa-arrow-left"></i> Retour aux modules</a>
+            
+            <div class="module-detail">
+                <h2>MODULE 5 : Design Moderne & Effets</h2>
+                
+                <div class="objective-box">
+                    <h3><i class="fas fa-bullseye"></i> Objectif du module</h3>
+                    <p>À la fin de ce module, vous serez capable de :</p>
+                    <ul>
+                        <li>Créer une interface moderne et élégante</li>
+                        <li>Ajouter des animations professionnelles</li>
+                        <li>Utiliser les transitions correctement</li>
+                        <li>Améliorer l'expérience utilisateur (UX)</li>
+                        <li>Donner un rendu premium à vos projets</li>
+                    </ul>
+                </div>
+                
+                <h3>📘 Explications détaillées</h3>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-palette"></i> Variables CSS (Custom Properties)</h4>
+                    <p>Les variables CSS permettent de stocker des valeurs réutilisables :</p>
+                    
+                    <p><strong>Avantages :</strong></p>
+                    <ul>
+                        <li>Maintenance facilitée (changer une couleur en un seul endroit)</li>
+                        <li>Création de thèmes (light/dark mode)</li>
+                        <li>Code plus propre et organisé</li>
+                        <li>Compatibilité avec les préprocesseurs</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-film"></i> Animations CSS avancées</h4>
+                    <p>Créer des animations fluides et professionnelles :</p>
+                    
+                    <p><strong>Techniques :</strong></p>
+                    <ul>
+                        <li><strong>Transitions :</strong> Changements progressifs (hover, focus)</li>
+                        <li><strong>Keyframes :</strong> Animations complexes avec étapes</li>
+                        <li><strong>Transformations :</strong> Scale, rotate, translate, skew</li>
+                        <li><strong>Animations performantes :</strong> Utiliser opacity et transform</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-glass-whiskey"></i> Effets modernes UI/UX</h4>
+                    <p>Effets populaires pour des interfaces premium :</p>
+                    <ul>
+                        <li><strong>Glassmorphism :</strong> Effet verre dépoli</li>
+                        <li><strong>Neumorphism :</strong> Effet 3D doux</li>
+                        <li><strong>Gradients animés :</strong> Dégradés qui changent</li>
+                        <li><strong>Ombres portées :</strong> Profondeur et réalisme</li>
+                        <li><strong>Micro-interactions :</strong> Feedback utilisateur subtil</li>
+                    </ul>
+                </div>
+                
+                <h3>💻 Exemples pratiques</h3>
+                
+                <div class="example-box">
+                    <h4>Variables CSS pour un thème :</h4>
+                    <pre><code>:root {
+    --primary-color: #6a11cb;
+    --secondary-color: #2575fc;
+    --dark-color: #111;
+    --light-color: #f4f4f4;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --shadow: 0 5px 15px rgba(0,0,0,0.1);
+    --radius: 10px;
+    --transition: 0.3s ease;
+}
+
+/* Utilisation des variables */
+.button {
+    background: var(--primary-color);
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.button:hover {
+    background: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+/* Thème sombre */
+.dark-theme {
+    --primary-color: #8a2be2;
+    --secondary-color: #4169e1;
+    --dark-color: #f4f4f4;
+    --light-color: #111;
+}</code></pre>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Animation avec Keyframes :</h4>
+                    <pre><code>/* Définition de l'animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Application des animations */
+.hero-title {
+    animation: fadeInUp 1s ease forwards;
+}
+
+.call-to-action {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.feature-card {
+    animation: slideInLeft 0.8s ease forwards;
+    animation-delay: calc(var(--order) * 0.2s);
+}
+
+/* Animation au scroll */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}</code></pre>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Effet Glassmorphism :</h4>
+                    <pre><code>.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    color: white;
+}
+
+/* Version améliorée avec gradient */
+.glass-premium {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1),
+        rgba(255, 255, 255, 0.05)
+    );
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Effet au hover */
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}</code></pre>
+                </div>
+                
+                <h3>🎯 Projet pratique</h3>
+                
+                <div class="project-box">
+                    <h4>Interface utilisateur premium avec effets modernes</h4>
+                    
+                    <p><strong>Objectif :</strong> Créer un dashboard moderne avec tous les effets appris</p>
+                    
+                    <p><strong>Éléments à créer :</strong></p>
+                    <ul>
+                        <li>Sidebar avec effet glassmorphism</li>
+                        <li>Cartes de statistiques avec animations au hover</li>
+                        <li>Boutons avec gradients animés</li>
+                        <li>Formulaire avec micro-interactions</li>
+                        <li>Notifications avec animations d'entrée/sortie</li>
+                        <li>Graphiques CSS avec animations</li>
+                    </ul>
+                    
+                    <p><strong>Effets requis :</strong></p>
+                    <ul>
+                        <li>Transitions fluides sur tous les éléments interactifs</li>
+                        <li>Animations au chargement de la page</li>
+                        <li>Effets de profondeur avec box-shadow</li>
+                        <li>Variables CSS pour une palette cohérente</li>
+                        <li>Responsive design avec adaptations spécifiques</li>
+                    </ul>
+                    
+                    <button class="btn-primary" onclick="showSolution('solution5')">Voir un exemple de carte premium</button>
+                    
+                    <div id="solution5" style="display:none; margin-top:20px;">
+                        <pre><code>&lt;!-- Carte statistique premium --&gt;
+&lt;div class="stats-card"&gt;
+    &lt;div class="card-icon"&gt;
+        &lt;i class="fas fa-chart-line"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;div class="card-content"&gt;
+        &lt;h3&gt;Revenue&lt;/h3&gt;
+        &lt;p class="amount"&gt;$24,580&lt;/p&gt;
+        &lt;p class="trend positive"&gt;
+            &lt;i class="fas fa-arrow-up"&gt;&lt;/i&gt; 12.5% depuis le mois dernier
+        &lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+:root {
+    --primary: #6a11cb;
+    --secondary: #2575fc;
+    --success: #00b894;
+    --warning: #fdcb6e;
+    --danger: #e17055;
+    --dark: #2d3436;
+    --light: #f9f9f9;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    --radius: 16px;
+}
+
+.stats-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+}
+
+.stats-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: white;
+    font-size: 1.8rem;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.amount {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 10px 0;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.trend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.trend.positive {
+    color: var(--success);
+}
+
+.trend.negative {
+    color: var(--danger);
+}
+
+/* Animation d'entrée */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stats-card {
+    animation: slideIn 0.6s ease forwards;
+    opacity: 0;
+}
+
+.stats-card:nth-child(1) { animation-delay: 0.1s; }
+.stats-card:nth-child(2) { animation-delay: 0.2s; }
+.stats-card:nth-child(3) { animation-delay: 0.3s; }
+&lt;/style&gt;</code></pre>
+                    </div>
+                </div>
+                
+                <div class="exercise-box">
+                    <h4>Exercice : Créer un bouton avec effet de vague</h4>
+                    <p><strong>Consigne :</strong> Créez un bouton qui, au clic, génère un effet de vague qui se propage depuis le point de clic.</p>
+                    
+                    <p><strong>Indices :</strong></p>
+                    <ul>
+                        <li>Utilisez JavaScript pour détecter le clic et positionner l'effet</li>
+                        <li>Créez un élément div qui s'agrandit et disparaît avec une transition</li>
+                        <li>Utilisez CSS pour l'animation (scale et opacity)</li>
+                        <li>Positionnez l'effet avec position: absolute</li>
+                    </ul>
+                    
+                    <button class="btn-primary" onclick="showSolution('solution5-ex')">Voir la solution</button>
+                    
+                    <div id="solution5-ex" style="display:none; margin-top:20px;">
+                        <pre><code>&lt;!-- HTML --&gt;
+&lt;button class="ripple-btn" id="rippleButton"&gt;
+    Cliquez pour l'effet
+    &lt;span class="ripple"&gt;&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;style&gt;
+.ripple-btn {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.ripple-btn:hover {
+    transform: scale(1.05);
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(0);
+    animation: ripple-animation 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+&lt;/style&gt;
+
+&lt;script&gt;
+const button = document.getElementById('rippleButton');
+
+button.addEventListener('click', function(e) {
+    // Créer l'élément ripple
+    const ripple = document.createElement('span');
+    ripple.classList.add('ripple');
+    
+    // Positionner le ripple au point de clic
+    const rect = button.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const x = e.clientX - rect.left - size / 2;
+    const y = e.clientY - rect.top - size / 2;
+    
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    
+    // Ajouter au bouton
+    button.appendChild(ripple);
+    
+    // Supprimer après l'animation
+    setTimeout(() => {
+        ripple.remove();
+    }, 600);
+});
+&lt;/script&gt;</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module 6 Detail - Projet Final -->
+    <section id="module6-detail" class="module-detail-section">
+        <div class="container">
+            <a href="#modules" class="back-button"><i class="fas fa-arrow-left"></i> Retour aux modules</a>
+            
+            <div class="module-detail">
+                <h2>MODULE 6 : Projet Final Professionnel</h2>
+                
+                <div class="objective-box">
+                    <h3><i class="fas fa-bullseye"></i> Objectif du module</h3>
+                    <p>À la fin de ce module, vous serez capable de :</p>
+                    <ul>
+                        <li>Concevoir un site web complet de A à Z</li>
+                        <li>Appliquer HTML5 sémantique professionnel</li>
+                        <li>Utiliser Flexbox & Grid pour des layouts complexes</li>
+                        <li>Rendre un site 100% responsive</li>
+                        <li>Ajouter des animations et effets modernes</li>
+                        <li>Livrer un projet prêt pour un client</li>
+                    </ul>
+                </div>
+                
+                <h3>🏗 Projet : Site d'Agence Web Professionnelle</h3>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-sitemap"></i> Structure complète du site</h4>
+                    <p><strong>Pages et sections :</strong></p>
+                    <ul>
+                        <li><strong>Page d'accueil :</strong> Présentation de l'agence</li>
+                        <li><strong>Page Services :</strong> Détail des services offerts</li>
+                        <li><strong>Page Portfolio :</strong> Réalisations clients</li>
+                        <li><strong>Page À propos :</strong> Équipe et valeurs</li>
+                        <li><strong>Page Contact :</strong> Formulaire et informations</li>
+                    </ul>
+                    
+                    <p><strong>Sections par page :</strong></p>
+                    <ul>
+                        <li>Navbar responsive avec menu hamburger mobile</li>
+                        <li>Hero section avec call-to-action</li>
+                        <li>Section services avec grille de cartes</li>
+                        <li>Section témoignages avec carousel</li>
+                        <li>Section équipe avec présentation</li>
+                        <li>Section contact avec formulaire fonctionnel</li>
+                        <li>Footer avec liens et informations légales</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-folder-open"></i> Architecture du projet</h4>
+                    <pre><code>agence-web-pro/
+│
+├── index.html
+├── services.html
+├── portfolio.html
+├── about.html
+├── contact.html
+│
+├── css/
+│   ├── style.css
+│   ├── components.css
+│   └── responsive.css
+│
+├── js/
+│   ├── main.js
+│   ├── menu.js
+│   └── form.js
+│
+├── images/
+│   ├── hero-bg.jpg
+│   ├── logo.png
+│   ├── team/
+│   └── portfolio/
+│
+└── assets/
+    ├── icons/
+    └── fonts/</code></pre>
+                </div>
+                
+                <h3>💻 Code complet professionnel</h3>
+                
+                <div class="example-box">
+                    <h4>Structure HTML - Page d'accueil :</h4>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="description" content="Agence web spécialisée en création de sites modernes et performants"&gt;
+    &lt;meta name="keywords" content="web, design, développement, agence, site internet"&gt;
+    &lt;title&gt;WebPro - Agence Web Professionnelle&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+    &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Navigation --&gt;
+    &lt;header class="header"&gt;
+        &lt;div class="container"&gt;
+            &lt;a href="index.html" class="logo"&gt;Web&lt;span&gt;Pro&lt;/span&gt;&lt;/a&gt;
+            
+            &lt;nav class="navbar"&gt;
+                &lt;ul class="nav-menu"&gt;
+                    &lt;li&gt;&lt;a href="index.html" class="nav-link active"&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="services.html" class="nav-link"&gt;Services&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="portfolio.html" class="nav-link"&gt;Portfolio&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="about.html" class="nav-link"&gt;À propos&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="contact.html" class="nav-link"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+                
+                &lt;div class="hamburger"&gt;
+                    &lt;span class="bar"&gt;&lt;/span&gt;
+                    &lt;span class="bar"&gt;&lt;/span&gt;
+                    &lt;span class="bar"&gt;&lt;/span&gt;
+                &lt;/div&gt;
+            &lt;/nav&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;!-- Hero Section --&gt;
+    &lt;section class="hero"&gt;
+        &lt;div class="container"&gt;
+            &lt;div class="hero-content"&gt;
+                &lt;h1 class="hero-title"&gt;Créons ensemble votre présence digitale&lt;/h1&gt;
+                &lt;p class="hero-subtitle"&gt;Des sites web modernes, performants et sur-mesure pour propulser votre entreprise&lt;/p&gt;
+                &lt;a href="contact.html" class="btn btn-primary"&gt;Demander un devis&lt;/a&gt;
+                &lt;a href="#services" class="btn btn-secondary"&gt;Découvrir nos services&lt;/a&gt;
+            &lt;/div&gt;
+            &lt;div class="hero-image"&gt;
+                &lt;img src="images/hero-illustration.svg" alt="Illustration développement web"&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Services Section --&gt;
+    &lt;section id="services" class="services"&gt;
+        &lt;div class="container"&gt;
+            &lt;h2 class="section-title"&gt;Nos &lt;span&gt;Services&lt;/span&gt;&lt;/h2&gt;
+            &lt;p class="section-subtitle"&gt;Des solutions complètes pour votre projet web&lt;/p&gt;
+            
+            &lt;div class="services-grid"&gt;
+                &lt;div class="service-card"&gt;
+                    &lt;div class="service-icon"&gt;
+                        &lt;i class="fas fa-paint-brush"&gt;&lt;/i&gt;
+                    &lt;/div&gt;
+                    &lt;h3&gt;Web Design&lt;/h3&gt;
+                    &lt;p&gt;Création d'interfaces modernes, intuitives et esthétiques pour une expérience utilisateur optimale.&lt;/p&gt;
+                    &lt;a href="#" class="service-link"&gt;En savoir plus &lt;i class="fas fa-arrow-right"&gt;&lt;/i&gt;&lt;/a&gt;
+                &lt;/div&gt;
+                
+                &lt;!-- 2 autres cartes services --&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Footer --&gt;
+    &lt;footer class="footer"&gt;
+        &lt;div class="container"&gt;
+            &lt;div class="footer-grid"&gt;
+                &lt;div class="footer-col"&gt;
+                    &lt;a href="index.html" class="logo"&gt;Web&lt;span&gt;Pro&lt;/span&gt;&lt;/a&gt;
+                    &lt;p&gt;Agence web spécialisée dans la création de sites modernes et performants.&lt;/p&gt;
+                &lt;/div&gt;
+                
+                &lt;div class="footer-col"&gt;
+                    &lt;h3&gt;Liens rapides&lt;/h3&gt;
+                    &lt;ul&gt;
+                        &lt;li&gt;&lt;a href="index.html"&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="services.html"&gt;Services&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="portfolio.html"&gt;Portfolio&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="contact.html"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/div&gt;
+                
+                &lt;div class="footer-col"&gt;
+                    &lt;h3&gt;Contact&lt;/h3&gt;
+                    &lt;ul&gt;
+                        &lt;li&gt;&lt;i class="fas fa-map-marker-alt"&gt;&lt;/i&gt; 123 Rue du Web, Paris&lt;/li&gt;
+                        &lt;li&gt;&lt;i class="fas fa-phone"&gt;&lt;/i&gt; +33 1 23 45 67 89&lt;/li&gt;
+                        &lt;li&gt;&lt;i class="fas fa-envelope"&gt;&lt;/i&gt; contact@webpro.fr&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            
+            &lt;div class="footer-bottom"&gt;
+                &lt;p&gt;© 2024 WebPro. Tous droits réservés.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+    &lt;script src="js/main.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+                
+                <div class="example-box">
+                    <h4>CSS Principal - style.css :</h4>
+                    <pre><code>/* Variables CSS */
+:root {
+    --primary: #6a11cb;
+    --secondary: #2575fc;
+    --accent: #ff6b6b;
+    --dark: #111;
+    --light: #f4f4f4;
+    --gray: #888;
+    --white: #fff;
+    --shadow: 0 5px 15px rgba(0,0,0,0.1);
+    --shadow-hover: 0 15px 30px rgba(0,0,0,0.15);
+    --radius: 10px;
+    --transition: 0.3s ease;
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header & Navigation */
+.header {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-link {
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    padding: 5px 0;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    left: 0;
+    bottom: 0;
+    transition: var(--transition);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background: var(--dark);
+    transition: var(--transition);
+}
+
+/* Hero Section */
+.hero {
+    padding: 150px 0 100px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    overflow: hidden;
+}
+
+.hero .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: fadeInUp 1s ease forwards;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    animation: fadeInUp 1s ease 0.2s forwards;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    margin-right: 15px;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    background: var(--white);
+    color: var(--primary);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+.btn-secondary:hover {
+    background: var(--white);
+    color: var(--primary);
+}
+
+/* Services Section */
+.services {
+    padding: 100px 0;
+    background: var(--light);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--dark);
+}
+
+.section-title span {
+    color: var(--primary);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--gray);
+    margin-bottom: 50px;
+    font-size: 1.1rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    text-align: center;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.service-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--white);
+    font-size: 1.8rem;
+}
+
+.service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: var(--transition);
+}
+
+.service-link:hover {
+    gap: 12px;
+}
+
+/* Footer */
+.footer {
+    background: var(--dark);
+    color: var(--white);
+    padding: 70px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col h3 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: var(--gray);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-col ul li a:hover {
+    color: var(--primary);
+    padding-left: 5px;
+}
+
+.footer-col i {
+    margin-right: 10px;
+    color: var(--primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: var(--gray);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .hero .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .hero-image {
+        order: -1;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+    
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: var(--white);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        padding: 20px 0;
+        gap: 0;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-link {
+        padding: 15px;
+        display: block;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}</code></pre>
+                </div>
+                
+                <div class="example-box">
+                    <h4>JavaScript - Menu mobile et animations :</h4>
+                    <pre><code>// main.js
+
+// Menu hamburger
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
+
+hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+});
+
+// Fermer le menu en cliquant sur un lien
+document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navMenu.classList.remove('active');
+}));
+
+// Animation au scroll
+const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.1
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, observerOptions);
+
+// Observer les éléments à animer
+document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+// Animation des chiffres (statistiques)
+function animateValue(element, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        element.innerHTML = Math.floor(progress * (end - start) + start);
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        }
+    };
+    window.requestAnimationFrame(step);
+}
+
+// Démarrer l'animation des chiffres quand visible
+const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const statElements = entry.target.querySelectorAll('.stat-number');
+            statElements.forEach(el => {
+                const target = parseInt(el.getAttribute('data-target'));
+                animateValue(el, 0, target, 2000);
+            });
+            statsObserver.unobserve(entry.target);
+        }
+    });
+});
+
+// Observer la section statistiques
+const statsSection = document.querySelector('.stats-section');
+if (statsSection) {
+    statsObserver.observe(statsSection);
+}
+
+// Formulaire de contact
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Récupération des valeurs
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+        
+        // Validation basique
+        if (!name || !email || !message) {
+            alert('Veuillez remplir tous les champs');
+            return;
+        }
+        
+        // Simulation d'envoi
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = 'Envoi en cours...';
+        submitBtn.disabled = true;
+        
+        setTimeout(() => {
+            alert('Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.');
+            contactForm.reset();
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }, 1500);
+    });
+}</code></pre>
+                </div>
+                
+                <h3>🎯 Mission de l'étudiant</h3>
+                
+                <div class="project-box">
+                    <h4>Instructions pour le projet final</h4>
+                    
+                    <p><strong>Étape 1 : Planification</strong></p>
+                    <ol>
+                        <li>Créez un wireframe (sketch) de votre site</li>
+                        <li>Définissez la palette de couleurs (maximum 3-4 couleurs)</li>
+                        <li>Choisissez les polices (une pour les titres, une pour le texte)</li>
+                        <li>Structurez le contenu (texte, images, sections)</li>
+                    </ol>
+                    
+                    <p><strong>Étape 2 : Développement</strong></p>
+                    <ol>
+                        <li>Créez l'architecture des fichiers et dossiers</li>
+                        <li>Codez la structure HTML5 sémantique</li>
+                        <li>Ajoutez le CSS avec variables, Flexbox et Grid</li>
+                        <li>Implémentez le responsive design (mobile-first)</li>
+                        <li>Ajoutez les animations et interactions</li>
+                    </ol>
+                    
+                    <p><strong>Étape 3 : Optimisation</strong></p>
+                    <ol>
+                        <li>Optimisez les images (taille et format)</li>
+                        <li>Minifiez le CSS et JavaScript</li>
+                        <li>Testez sur différents navigateurs et appareils</li>
+                        <li>Vérifiez l'accessibilité (contraste, ARIA, etc.)</li>
+                        <li>Testez les performances (PageSpeed Insights)</li>
+                    </ol>
+                    
+                    <p><strong>Étape 4 : Déploiement</strong></p>
+                    <ol>
+                        <li>Créez un compte GitHub</li>
+                        <li>Uploadez votre projet sur GitHub</li>
+                        <li>Activez GitHub Pages pour le déploiement</li>
+                        <li>Testez le site en ligne</li>
+                        <li>Soumettez le lien pour évaluation</li>
+                    </ol>
+                    
+                    <p><strong>Critères d'évaluation :</strong></p>
+                    <ul>
+                        <li>Structure HTML5 sémantique correcte (30 points)</li>
+                        <li>CSS moderne avec Flexbox/Grid (25 points)</li>
+                        <li>Design responsive mobile-first (20 points)</li>
+                        <li>Animations et effets UI/UX (15 points)</li>
+                        <li>Code propre et bien organisé (10 points)</li>
+                        <li><strong>Total : 100 points</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="exercise-box">
+                    <h4>Checklist du projet final</h4>
+                    
+                    <p><strong>✅ HTML Structure</strong></p>
+                    <ul>
+                        <li><input type="checkbox"> DOCTYPE HTML5</li>
+                        <li><input type="checkbox"> Langue définie (lang="fr")</li>
+                        <li><input type="checkbox"> Meta charset UTF-8</li>
+                        <li><input type="checkbox"> Meta viewport pour responsive</li>
+                        <li><input type="checkbox"> Meta description pour SEO</li>
+                        <li><input type="checkbox"> Balises sémantiques (header, main, footer)</li>
+                        <li><input type="checkbox"> Un seul h1 par page</li>
+                        <li><input type="checkbox"> Hiérarchie des titres (h1 → h2 → h3)</li>
+                        <li><input type="checkbox"> Images avec attribut alt</li>
+                        <li><input type="checkbox"> Liens avec texte descriptif</li>
+                    </ul>
+                    
+                    <p><strong>✅ CSS Design</strong></p>
+                    <ul>
+                        <li><input type="checkbox"> Variables CSS pour les couleurs</li>
+                        <li><input type="checkbox"> Box-sizing: border-box global</li>
+                        <li><input type="checkbox"> Flexbox pour les layouts simples</li>
+                        <li><input type="checkbox"> CSS Grid pour les layouts complexes</li>
+                        <li><input type="checkbox"> Media queries pour le responsive</li>
+                        <li><input type="checkbox"> Transitions fluides</li>
+                        <li><input type="checkbox"> Animations CSS keyframes</li>
+                        <li><input type="checkbox"> Design mobile-first</li>
+                        <li><input type="checkbox"> Contraste des couleurs accessible</li>
+                        <li><input type="checkbox"> Code CSS bien organisé et commenté</li>
+                    </ul>
+                    
+                    <p><strong>✅ Responsive Design</strong></p>
+                    <ul>
+                        <li><input type="checkbox"> Testé sur mobile (iPhone/Android)</li>
+                        <li><input type="checkbox"> Testé sur tablette (iPad/Android)</li>
+                        <li><input type="checkbox"> Testé sur desktop (Chrome, Firefox)</li>
+                        <li><input type="checkbox"> Menu hamburger sur mobile</li>
+                        <li><input type="checkbox"> Images responsive (max-width: 100%)</li>
+                        <li><input type="checkbox"> Texte lisible sur petits écrans</li>
+                        <li><input type="checkbox"> Touch targets assez grands (min 44px)</li>
+                        <li><input type="checkbox"> Pas de scroll horizontal non désiré</li>
+                    </ul>
+                    
+                    <button class="btn-primary" onclick="checkAll()">Cocher tout</button>
+                    <button class="btn-primary" onclick="uncheckAll()">Décocher tout</button>
+                </div>
+                
+                <div class="content-box" style="background: #e8f5e9; border-left: 4px solid #4CAF50;">
+                    <h4><i class="fas fa-trophy"></i> Félicitations !</h4>
+                    <p>Vous avez maintenant terminé la formation complète HTML & CSS Premium !</p>
+                    <p><strong>Vos compétences validées :</strong></p>
+                    <ul>
+                        <li>✔ Création de sites web complets de A à Z</li>
+                        <li>✔ Maîtrise de HTML5 sémantique professionnel</li>
+                        <li>✔ Expertise en CSS moderne (Flexbox, Grid, Variables)</li>
+                        <li>✔ Capacité à créer des designs 100% responsives</li>
+                        <li>✔ Compétence en animations et effets UI/UX</li>
+                        <li>✔ Déploiement de sites sur GitHub Pages</li>
+                        <li>✔ Prêt pour le marché du travail ou vos propres projets</li>
+                    </ul>
+                    <p><strong>Prochaines étapes :</strong></p>
+                    <ul>
+                        <li>Créez votre portfolio avec 3 projets démo</li>
+                        <li>Apprenez JavaScript pour rendre vos sites interactifs</li>
+                        <li>Explorez les frameworks CSS (Bootstrap, Tailwind)</li>
+                        <li>Commencez à proposer vos services en freelance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projet Final Section -->
+    <section id="final-project">
+        <div class="container">
+            <div class="section-title">
+                <h2>Projet Final Complet</h2>
+                <p>Téléchargez le code source du projet final et les ressources supplémentaires</p>
+            </div>
+            
+            <div class="module-detail">
+                <h3>📦 Ressources du projet final</h3>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-file-archive"></i> Fichiers à télécharger</h4>
+                    <ul>
+                        <li><a href="#" class="btn-primary"><i class="fas fa-download"></i> Code source complet (ZIP)</a></li>
+                        <li><a href="#" class="btn-primary"><i class="fas fa-images"></i> Images et assets</a></li>
+                        <li><a href="#" class="btn-primary"><i class="fas fa-file-pdf"></i> Guide détaillé PDF</a></li>
+                        <li><a href="#" class="btn-primary"><i class="fas fa-video"></i> Vidéos tutoriels</a></li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-question-circle"></i> Support et aide</h4>
+                    <p>Si vous rencontrez des difficultés avec le projet final :</p>
+                    <ol>
+                        <li>Consultez la documentation dans le dossier /docs</li>
+                        <li>Regardez les vidéos tutoriels pas à pas</li>
+                        <li>Rejoignez la communauté Discord pour poser vos questions</li>
+                        <li>Contactez le support technique par email</li>
+                    </ol>
+                </div>
+                
+                <div class="content-box">
+                    <h4><i class="fas fa-certificate"></i> Certification</h4>
+                    <p>Après avoir terminé le projet final et réussi l'évaluation, vous recevrez :</p>
+                    <ul>
+                        <li>Un certificat de réussite officiel (PDF)</li>
+                        <li>Un badge numérique à afficher sur LinkedIn</li>
+                        <li>Une recommandation sur demande</li>
+                        <li>L'accès au groupe des alumni pour le networking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">Formation <span>HTML/CSS</span></div>
+                    <p>Formation premium pour devenir développeur web front-end professionnel. De zéro à la maîtrise complète du HTML et CSS modernes.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#" style="color: var(--white); margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--white); margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: var(--white); margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" style="color: var(--white); margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Modules de Formation</h4>
+                    <ul>
+                        <li><a href="#module1-detail">Module 1: Fondamentaux du Web</a></li>
+                        <li><a href="#module2-detail">Module 2: HTML5 Professionnel</a></li>
+                        <li><a href="#module3-detail">Module 3: CSS Fondamentaux</a></li>
+                        <li><a href="#module4-detail">Module 4: Mise en page moderne</a></li>
+                        <li><a href="#module5-detail">Module 5: Design Moderne</a></li>
+                        <li><a href="#module6-detail">Module 6: Projet Final</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i>jakobazakasoaharijean@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +261 34 16 948 39</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Antananarivo Madagascar</p>
+                    <p style="margin-top: 20px;">Pour plus d'informations sur la formation et les inscriptions.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Imgam Formation en Ligne HTML & CSS Premium. Tous droits réservés.</p>
+                <p>🚀 "Deviens Développeur Web HTML & CSS -- De Zéro à Professionnel"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            
+            // Change icon
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mainNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+        
+        // Function to show/hide solutions
+        function showSolution(id) {
+            const element = document.getElementById(id);
+            if (element.style.display === 'block') {
+                element.style.display = 'none';
+            } else {
+                element.style.display = 'block';
+            }
+        }
+        
+        // Check all checkboxes
+        function checkAll() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = true;
+            });
+        }
+        
+        // Uncheck all checkboxes
+        function uncheckAll() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+        }
+        
+        // Highlight current section in navigation
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset;
+            
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    document.querySelector(`nav a[href="#${sectionId}"]`)?.classList.add('active');
+                } else {
+                    document.querySelector(`nav a[href="#${sectionId}"]`)?.classList.remove('active');
+                }
+            });
+        });
+        
+        // Initialize elements with opacity 0 for animation
+        document.querySelectorAll('.module-card').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        // Trigger animation on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.module-card').forEach((element, index) => {
+                    setTimeout(() => {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 500);
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
